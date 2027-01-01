@@ -10,6 +10,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
@@ -40,7 +41,8 @@ internal class SelectionUseCase(
                 selection.map { async { it.toCard() } }.awaitAll().filterNotNull()
             }
             emit(SelectState.Contents(contents))
-        }.flowOn(Dispatchers.IO)
+        }.catch { emit(SelectState.Error(it)) }
+            .flowOn(Dispatchers.IO)
     }
 
     private suspend fun <T> customTimeout(
