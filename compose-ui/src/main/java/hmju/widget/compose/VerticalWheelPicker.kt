@@ -1,5 +1,6 @@
 package hmju.widget.compose
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -60,6 +62,7 @@ object WheelPickerDefaults {
  * Description : 위아래로 돌려 값을 고르는 휠. 가운데 항목이 선택값이다.
  *
  * 선택값은 호출하는 쪽이 소유한다. 스크롤이 멈추면 [onSelectedIndexChange] 로 알려준다.
+ * [hapticEnabled] 면 스크롤 중 가운데 항목이 바뀔 때마다 진동한다. 기기의 터치 진동 설정을 따른다.
  *
  * Created by juhongmin on 2027. 1. 1.
  */
@@ -72,7 +75,8 @@ fun VerticalWheelPicker(
     modifier: Modifier = Modifier,
     itemHeight: Dp = WheelPickerDefaults.ItemHeight,
     textColor: Color = WheelPickerDefaults.TextColor,
-    dividerColor: Color = WheelPickerDefaults.DividerColor
+    dividerColor: Color = WheelPickerDefaults.DividerColor,
+    hapticEnabled: Boolean = true
 ) {
     require(selectedIndex in 0 until itemCount) {
         "selectedIndex($selectedIndex) 는 0 until $itemCount 범위여야 합니다"
@@ -88,6 +92,8 @@ fun VerticalWheelPicker(
     }
     val currentSelectedIndex by rememberUpdatedState(selectedIndex)
     val currentOnSelectedIndexChange by rememberUpdatedState(onSelectedIndexChange)
+    val currentHapticEnabled by rememberUpdatedState(hapticEnabled)
+    val view = LocalView.current
 
     LaunchedEffect(state) {
         snapshotFlow { state.isScrollInProgress }
@@ -97,6 +103,16 @@ fun VerticalWheelPicker(
             .collect {
                 if (centeredIndex != currentSelectedIndex) {
                     currentOnSelectedIndexChange(centeredIndex)
+                }
+            }
+    }
+    LaunchedEffect(state, view) {
+        snapshotFlow { centeredIndex }
+            .drop(1)
+            .collect {
+                // 외부 값 변경으로 휠 위치를 맞출 때는 진동하지 않는다
+                if (currentHapticEnabled && state.isScrollInProgress) {
+                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                 }
             }
     }

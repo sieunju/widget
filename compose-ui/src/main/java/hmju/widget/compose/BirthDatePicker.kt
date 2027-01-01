@@ -21,7 +21,8 @@ fun BirthDatePicker(
     onDateChange: (BirthDate) -> Unit,
     modifier: Modifier = Modifier,
     textColor: Color = WheelPickerDefaults.TextColor,
-    dividerColor: Color = WheelPickerDefaults.DividerColor
+    dividerColor: Color = WheelPickerDefaults.DividerColor,
+    hapticEnabled: Boolean = true
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -38,7 +39,8 @@ fun BirthDatePicker(
             label = { (firstYear + it).toString() },
             modifier = wheelModifier,
             textColor = textColor,
-            dividerColor = dividerColor
+            dividerColor = dividerColor,
+            hapticEnabled = hapticEnabled
         )
         VerticalWheelPicker(
             itemCount = BirthDate.MONTH_RANGE.count(),
@@ -47,7 +49,8 @@ fun BirthDatePicker(
             label = { twoDigits(firstMonth + it) },
             modifier = wheelModifier,
             textColor = textColor,
-            dividerColor = dividerColor
+            dividerColor = dividerColor,
+            hapticEnabled = hapticEnabled
         )
         VerticalWheelPicker(
             itemCount = BirthDate.daysInMonth(date.year, date.month),
@@ -56,7 +59,8 @@ fun BirthDatePicker(
             label = { twoDigits(it + 1) },
             modifier = wheelModifier,
             textColor = textColor,
-            dividerColor = dividerColor
+            dividerColor = dividerColor,
+            hapticEnabled = hapticEnabled
         )
     }
 }
