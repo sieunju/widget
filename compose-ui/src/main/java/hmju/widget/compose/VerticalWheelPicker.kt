@@ -62,6 +62,7 @@ object WheelPickerDefaults {
  * Description : 위아래로 돌려 값을 고르는 휠. 가운데 항목이 선택값이다.
  *
  * 선택값은 호출하는 쪽이 소유한다. 스크롤이 멈추면 [onSelectedIndexChange] 로 알려준다.
+ * [showArrows] 가 false 면 위아래 화살표와 그 영역을 없애고 스크롤로만 고른다.
  * [hapticEnabled] 면 스크롤 중 가운데 항목이 바뀔 때마다 진동한다. 기기의 터치 진동 설정을 따른다.
  *
  * Created by juhongmin on 2027. 1. 1.
@@ -76,7 +77,8 @@ fun VerticalWheelPicker(
     itemHeight: Dp = WheelPickerDefaults.ItemHeight,
     textColor: Color = WheelPickerDefaults.TextColor,
     dividerColor: Color = WheelPickerDefaults.DividerColor,
-    hapticEnabled: Boolean = true
+    hapticEnabled: Boolean = true,
+    showArrows: Boolean = true
 ) {
     require(selectedIndex in 0 until itemCount) {
         "selectedIndex($selectedIndex) 는 0 until $itemCount 범위여야 합니다"
@@ -124,14 +126,16 @@ fun VerticalWheelPicker(
     }
 
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        WheelArrow(
-            pointsUp = true,
-            enabled = centeredIndex > 0,
-            contentDescription = stringResource(R.string.wheel_picker_previous),
-            onClick = {
-                scope.launch { state.animateScrollToItem((centeredIndex - 1).coerceAtLeast(0)) }
-            }
-        )
+        if (showArrows) {
+            WheelArrow(
+                pointsUp = true,
+                enabled = centeredIndex > 0,
+                contentDescription = stringResource(R.string.wheel_picker_previous),
+                onClick = {
+                    scope.launch { state.animateScrollToItem((centeredIndex - 1).coerceAtLeast(0)) }
+                }
+            )
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -164,16 +168,18 @@ fun VerticalWheelPicker(
             WheelDivider(color = dividerColor, offsetY = itemHeight)
             WheelDivider(color = dividerColor, offsetY = itemHeight * 2)
         }
-        WheelArrow(
-            pointsUp = false,
-            enabled = centeredIndex < itemCount - 1,
-            contentDescription = stringResource(R.string.wheel_picker_next),
-            onClick = {
-                scope.launch {
-                    state.animateScrollToItem((centeredIndex + 1).coerceAtMost(itemCount - 1))
+        if (showArrows) {
+            WheelArrow(
+                pointsUp = false,
+                enabled = centeredIndex < itemCount - 1,
+                contentDescription = stringResource(R.string.wheel_picker_next),
+                onClick = {
+                    scope.launch {
+                        state.animateScrollToItem((centeredIndex + 1).coerceAtMost(itemCount - 1))
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 }
 
