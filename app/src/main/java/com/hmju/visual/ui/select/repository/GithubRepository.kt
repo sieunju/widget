@@ -23,6 +23,8 @@ import retrofit2.Retrofit
 import retrofit2.create
 import timber.log.Timber
 import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.security.cert.X509Certificate
 import javax.net.ssl.SSLContext
@@ -37,6 +39,10 @@ import javax.net.ssl.X509TrustManager
 internal class GithubRepository(
     private val context: Context
 ) {
+    // 카드마다 목록을 다시 조회하므로, 없는 브랜치는 한 번만 확인한다 (비인증 API 호출 제한)
+    @Volatile
+    private var branch = context.getString(R.string.git_branch)
+
     private val baseUrl = HttpUrl.Builder()
         .host("api.github.com")
         .scheme("https")
@@ -103,9 +109,14 @@ internal class GithubRepository(
 
     suspend fun fetchAssets(): List<GithubContentsDTO> {
         return customTimeout {
-            val res = apiService.fetchAssets(context.getString(R.string.git_branch)).body()
-                ?: throw NullPointerException("Response is Null")
-            return@customTimeout res
+            var res = apiService.fetchAssets(branch)
+            // 아직 푸시하지 않은 브랜치에서 빌드하면 원격에 없어 404 가 온다
+            if (res.code() == HttpURLConnection.HTTP_NOT_FOUND) {
+                branch = DEFAULT_BRANCH
+                res = apiService.fetchAssets(branch)
+            }
+            return@customTimeout res.body()
+                ?: throw IOException("GitHub 목록 조회 실패: HTTP ${res.code()}")
         }
     }
 
@@ -122,5 +133,9 @@ internal class GithubRepository(
         return customTimeout {
             return@customTimeout apiService.downloadFile(url).body()!!.bytes()
         }
+    }
+
+    private companion object {
+        const val DEFAULT_BRANCH = "develop"
     }
 }

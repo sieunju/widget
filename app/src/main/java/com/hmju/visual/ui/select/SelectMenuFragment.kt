@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.fragment.app.Fragment
@@ -100,7 +101,9 @@ internal class SelectMenuFragment : Fragment(R.layout.f_select_menu) {
     }
 
     private fun bindError(state: SelectState.Error) {
-        Timber.d("Error ${state}")
+        Timber.e(state.err, "메뉴 목록 조회 실패")
+        adapter.submitList(emptyList())
+        Toast.makeText(requireContext(), R.string.select_menu_load_error, Toast.LENGTH_LONG).show()
     }
 
     class DiffUtilCallback : DiffUtil.ItemCallback<UiModel>() {
