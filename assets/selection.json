@@ -82,5 +82,11 @@
     "title": "BlurHeader",
     "contentsName": "example_dynamic_coordinator.webp",
     "routerName": "BlurHeaderActivity"
+  },
+  {
+    "type": "activity",
+    "title": "Compose-BirthDatePicker",
+    "contentsName": "example_birth_date_picker.png",
+    "routerName": "BirthDatePickerActivity"
   }
 ]
