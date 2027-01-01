@@ -70,5 +70,23 @@
     "title": "PullToRefresh",
     "contentsName": "example_pull_to_refresh.webp",
     "routerName": "PullToRefreshFragment"
+  },
+  {
+    "type": "activity",
+    "title": "CustomSnackBar",
+    "contentsName": "example_pull_to_refresh.webp",
+    "routerName": "SnackBarActivity"
+  },
+  {
+    "type": "activity",
+    "title": "BlurHeader",
+    "contentsName": "example_dynamic_coordinator.webp",
+    "routerName": "BlurHeaderActivity"
+  },
+  {
+    "type": "activity",
+    "title": "Compose-BirthDatePicker",
+    "contentsName": "example_birth_date_picker.png",
+    "routerName": "BirthDatePickerActivity"
   }
 ]

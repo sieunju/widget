@@ -10,10 +10,13 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.InternalSerializationApi
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Description :
@@ -38,18 +41,20 @@ internal class SelectionUseCase(
                 selection.map { async { it.toCard() } }.awaitAll().filterNotNull()
             }
             emit(SelectState.Contents(contents))
-        }.flowOn(Dispatchers.IO)
+        }.catch { emit(SelectState.Error(it)) }
+            .flowOn(Dispatchers.IO)
     }
 
     private suspend fun <T> customTimeout(
         timeoutMillis: Long = 10 * 1000,
         block: suspend () -> T
     ): T? {
-        return withTimeoutOrNull(timeoutMillis) {
+        return withTimeoutOrNull(timeoutMillis.milliseconds) {
             withContext(Dispatchers.IO) { block() }
         }
     }
 
+    @OptIn(InternalSerializationApi::class)
     private suspend fun CardDTO.toCard(): Card? {
         return withContext(Dispatchers.IO) {
             val downloadUrl = repository.fetchAssets()

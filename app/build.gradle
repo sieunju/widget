@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.kapt)
 }
@@ -16,11 +17,11 @@ static def getGitBranch() {
 
 android {
     namespace 'com.hmju.visual'
-    compileSdk libs.versions.compileSdk.get().toInteger()
+    compileSdk 36
 
     defaultConfig {
         minSdk libs.versions.minSdk.get().toInteger()
-        targetSdk libs.versions.targetSdk.get().toInteger()
+        targetSdk 36
         versionCode 1
         versionName libs.versions.release.get().toString()
         archivesBaseName = "widget_" + versionName
@@ -50,6 +51,8 @@ android {
     buildFeatures {
         viewBinding = true
         dataBinding = true
+        buildConfig = true
+        compose = true
     }
 }
 
@@ -62,9 +65,12 @@ dependencies {
     implementation project(":tablayout")
     implementation project(":coordinatorlayout")
     implementation project(":extensions")
+    implementation project(":snackbar")
+    implementation project(":compose-ui")
 
     implementation libs.kotlin.core
 
+    implementation(libs.androidx.activity)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.material)
@@ -73,7 +79,7 @@ dependencies {
     implementation(libs.coroutines.android)
 
     implementation(libs.glide.base)
-    // implementation(libs.glide.okhttp)
+    implementation(libs.glide.okhttp)
     implementation(libs.glide.webp)
     kapt(libs.glide.compiler)
 
@@ -85,6 +91,7 @@ dependencies {
     implementation(libs.retrofit.base)
     implementation libs.retrofit.kotlinx
     implementation(libs.kotlinx.serialization)
+    implementation(libs.retrofit.okhttp.logging)
     implementation(libs.lottie)
 
     implementation libs.timber
@@ -93,6 +100,11 @@ dependencies {
     implementation libs.httptracking.ui
     implementation libs.httptracking.interceptor
     implementation(libs.shimmer)
+
+    // Compose
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.activity)
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
