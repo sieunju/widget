@@ -63,6 +63,8 @@ BirthDatePicker(date = date, onDateChange = { date = it })
 
 스크롤할 때 항목마다 햅틱이 발생합니다. 끄려면 `hapticEnabled = false` 를 지정합니다.
 
+위아래 화살표를 숨기려면 `showArrows = false` 를 지정합니다.
+
 휠 하나만 필요하면 `VerticalWheelPicker` 를 사용합니다.
 
 ## 이슈 사항 (Material Libraries Conflict??)
