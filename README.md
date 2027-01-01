@@ -29,6 +29,7 @@ allprojects {
 
 ```groovy
 dependencies {
+    	implementation 'com.github.sieunju.widget:compose-ui:$latestVersion'
     	implementation 'com.github.sieunju.widget:gesture:$latestVersion'
     	implementation 'com.github.sieunju.widget:progress:$latestVersion'
     	implementation 'com.github.sieunju.widget:recyclerview:$latestVersion'
@@ -46,6 +47,21 @@ dependencies {
 |SpecialGrid|Scroller|TranslationBehavior|
 |![](https://raw.githubusercontent.com/sieunju/widget/develop/assets/example_special_grid_decoration.webp)|![](https://raw.githubusercontent.com/sieunju/widget/develop/assets/example_recyclerview_scroller.webp)|![](https://raw.githubusercontent.com/sieunju/widget/develop/assets/example_translation_behavior.webp)|
 
+
+## Compose
+
+### BirthDatePicker
+
+1900 ~ 2100년 범위의 휠 스타일 생년월일 선택기입니다. 월별 일수와 윤년을 반영합니다.
+
+<img src="https://raw.githubusercontent.com/sieunju/widget/develop/assets/example_birth_date_picker.png" alt="BirthDatePicker" width="300" />
+
+```kotlin
+var date by remember { mutableStateOf(BirthDate(2000, 1, 1)) }
+BirthDatePicker(date = date, onDateChange = { date = it })
+```
+
+휠 하나만 필요하면 `VerticalWheelPicker` 를 사용합니다.
 
 ## 이슈 사항 (Material Libraries Conflict??)
 - 혹시나 머티리얼을 사용하시거나 프로젝트에 사용중인 라이브러리랑 충돌이 일어나는 경우에는 아래와 같이 사용해주시면 됩니다. 🙇‍♂️
