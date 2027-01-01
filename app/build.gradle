@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.kapt)
 }
@@ -51,6 +52,7 @@ android {
         viewBinding = true
         dataBinding = true
         buildConfig = true
+        compose = true
     }
 }
 
@@ -64,6 +66,7 @@ dependencies {
     implementation project(":coordinatorlayout")
     implementation project(":extensions")
     implementation project(":snackbar")
+    implementation project(":compose-ui")
 
     implementation libs.kotlin.core
 
@@ -97,6 +100,11 @@ dependencies {
     implementation libs.httptracking.ui
     implementation libs.httptracking.interceptor
     implementation(libs.shimmer)
+
+    // Compose
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.activity)
 
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
